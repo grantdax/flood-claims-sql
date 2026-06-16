@@ -1,0 +1,15 @@
+# Don't commit the raw data — it's ~1GB and lives at FEMA. README says how to get it.
+*.csv
+FimaNfipClaimsV2.csv
+
+# Don't commit the DuckDB executable or database files.
+duckdb.exe
+DuckDb/
+*.duckdb
+*.db
+*.wal
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/

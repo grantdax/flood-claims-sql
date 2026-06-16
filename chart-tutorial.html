@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chart.js tutorial — one bar chart, explained</title>
+  <!-- Load the Chart.js library (free, from a CDN). This one line gives you `Chart`. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body style="font-family:sans-serif; max-width:700px; margin:40px auto;">
+
+  <h1>Total flood payout by state</h1>
+
+  <!-- PART 2: a place to draw. Just an empty box with an id. -->
+  <canvas id="myChart"></canvas>
+
+  <script>
+    // PART 1: the data — TWO lists that come straight from your SQL GROUP BY.
+    const labels = ['FL', 'LA', 'TX', 'NJ', 'NY'];                 // x-axis
+    const values = [16659948642, 16559682131, 13403034450,        // y-axis
+                    5383140920, 4969950348];
+
+    // PART 3: the spec — draw into the canvas, say what kind, feed it the data.
+    new Chart(document.getElementById('myChart'), {
+      type: 'bar',                 // <-- TRY: change to 'line' or 'pie'
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Total building paid ($)',
+          data: values,
+          backgroundColor: '#3da5f4'   // <-- TRY: change the color
+        }]
+      }
+    });
+  </script>
+
+  <!--
+    EXPERIMENTS (reload the file after each):
+    1. Add 'MS' to labels and its total to values — the bar appears automatically.
+    2. Change type:'bar' to type:'line'.
+    3. Change backgroundColor to 'tomato' or '#22c55e'.
+    The pattern never changes: labels + values + a type. That's a chart.
+  -->
+</body>
+</html>
